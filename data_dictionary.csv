@@ -1,0 +1,20 @@
+column,meaning,type,unit,allowed_range,missing_value_code
+flight_id,flight number (4 digits after FS; can repeat on different days),text,-,FS1000-FS9999,empty
+date,flight date,date,YYYY-MM-DD (clean file),2025-06-01 to 2026-08-31 (summers only),empty
+year,year taken from date,integer,year,2025 or 2026,none
+weekday,day of week taken from date,category,-,Monday-Sunday,none
+aircraft,anonymous aircraft code (no real tail numbers),category,-,AC01-AC08,none
+route,flight route from the Almaty hub (ALA),category,-,ALA-NQZ / ALA-KGF / ALA-CIT / ALA-SCO / ALA-GUW,none
+direction,outbound from the hub or back to the hub,category,-,out / back,none
+rotation_no,"order of the flight for this aircraft on this day (1 = first flight of the day)",integer,-,1-4,none
+sched_dep_time,scheduled departure time,text (HH:MM),local time,06:00-23:59,none
+dep_hour,hour of scheduled departure,integer,hour,6-23,none
+daypart,time of day group,category,-,morning(<10) / midday(10-17) / evening(17+),none
+sched_block_min,scheduled flight time (approximate; assumption),integer,minutes,75-175,none
+sched_turnaround_min,scheduled ground time before this flight (time between landing and next departure),integer,minutes,30 / 40 / 45 / 60,empty for first flight of the day (not applicable)
+inbound_arrival_delay_min,how late the aircraft landed on its previous flight (negative = early),number,minutes,-10 to 400,empty (first flight of the day or lost record)
+dep_delay_min,how late the departure was (negative = early); main measured value,number,minutes,-10 to 1439 (values of 24 h or more were removed),empty (raw file also has -999)
+delay_cause,main cause of a delay of more than 15 min; "none" if not delayed,category,-,none / reactionary / ground_handling / weather / atc / technical,none
+load_factor_pct,share of seats sold,integer,percent,40-100,none
+delayed_15,TARGET: 1 if departure was more than 15 min late (tied to H0 of pairs A and B),binary,-,0 or 1,none
+on_time,1 if departure was 15 min late or less (same rule as the company's OTP),binary,-,0 or 1,none
